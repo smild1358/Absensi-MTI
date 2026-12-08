@@ -1,6 +1,7 @@
 CREATE DATABASE IF NOT EXISTS db_absensi_mti CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE db_absensi_mti;
 
+-- 1. Tabel Pengguna (Admin, Wali Kelas, Petugas Piket)
 CREATE TABLE tb_user (
     id_user INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(30) NOT NULL UNIQUE,
@@ -9,6 +10,7 @@ CREATE TABLE tb_user (
     role ENUM('admin', 'wali_kelas', 'piket') NOT NULL DEFAULT 'piket'
 );
 
+-- 2. Tabel Kelas
 CREATE TABLE tb_kelas (
     id_kelas INT AUTO_INCREMENT PRIMARY KEY,
     nama_kelas VARCHAR(30) NOT NULL,
@@ -16,6 +18,7 @@ CREATE TABLE tb_kelas (
     wali_kelas VARCHAR(60) NOT NULL
 );
 
+-- 3. Tabel Siswa & Token QR Kartu Pelajar
 CREATE TABLE tb_siswa (
     nis VARCHAR(15) PRIMARY KEY,
     nama_siswa VARCHAR(50) NOT NULL,
@@ -27,6 +30,7 @@ CREATE TABLE tb_siswa (
     CONSTRAINT fk_siswa_kelas FOREIGN KEY (id_kelas) REFERENCES tb_kelas(id_kelas) ON UPDATE CASCADE
 );
 
+-- 4. Tabel Jadwal Sesi Absensi
 CREATE TABLE tb_jadwal_sesi (
     id_sesi INT AUTO_INCREMENT PRIMARY KEY,
     nama_sesi VARCHAR(40) NOT NULL,
@@ -35,6 +39,7 @@ CREATE TABLE tb_jadwal_sesi (
     jam_selesai TIME NOT NULL
 );
 
+-- 5. Tabel Transaksi Absensi
 CREATE TABLE tb_absensi (
     id_absensi INT AUTO_INCREMENT PRIMARY KEY,
     nis VARCHAR(15) NOT NULL,
@@ -50,7 +55,7 @@ CREATE TABLE tb_absensi (
     CONSTRAINT fk_absen_user FOREIGN KEY (id_user) REFERENCES tb_user(id_user)
 );
 
--- Password default untuk kedua akun seed: password (hash bcrypt)
+-- Data Awal (Seed) untuk Pengujian
 INSERT INTO tb_user (username, password, nama_lengkap, role) VALUES
 ('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Administrator MTI', 'admin'),
 ('piket1', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Ustadz Piket Harian', 'piket');
